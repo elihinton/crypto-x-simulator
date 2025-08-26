@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CryptoX | Dashboard</title>
+    <link rel="stylesheet" href="./stylesheets/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <navbar :title="navbarTitle" :links="navbarLinks"></navbar>
+
+      <main class="dashboard-main">
+        <div v-if="userEmail" class="welcome-message">
+          Welcome, {{ userEmail }}!
+        </div>
+        <div v-else class="welcome-message">Loading user data...</div>
+
+        <div class="total-holdings-card" v-if="totalHoldingsValue > 0">
+            <h2>Total Holdings Value (AUD)</h2>
+            <p>A${{ formatCurrency(totalHoldingsValue) }}</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h2>Your Balances</h2>
+            <div v-if="balances && Object.keys(balances).length > 0">
+              <div
+                class="balance-item"
+                v-for="(amount, coin) in balances"
+                :key="coin"
+              >
+                <span>{{ coin.toUpperCase() }}</span>
+                <span>{{ formatCurrency(amount) }}</span>
+              </div>
+            </div>
+            <div v-else-if="balances && Object.keys(balances).length === 0">
+              <p>
+                You currently have no balances. Make a deposit to get started!
+              </p>
+            </div>
+            <div v-else>
+              <p>Loading balances...</p>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <h2>Live Market Prices (AUD)</h2>
+            <div v-if="cryptoPrices && Object.keys(cryptoPrices).length > 0">
+              <div
+                class="price-item"
+                v-for="(price, coin) in cryptoPrices"
+                :key="coin"
+              >
+                <span>{{ coin.toUpperCase() }}</span>
+                <span>A${{ formatCurrency(price) }}</span>
+              </div>
+            </div>
+            <div
+              v-else-if="cryptoPrices && Object.keys(cryptoPrices).length === 0"
+            >
+              <p>Price data currently unavailable.</p>
+            </div>
+            <div v-else>
+              <p>Loading prices...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-container">
+          <a href="/deposit.html" class="action-button deposit-button"
+            >Deposit</a
+          >
+          <a href="/withdraw.html" class="action-button withdraw-button"
+            >Withdraw</a
+          >
+          <a href="/swap.html" class="action-button swap-button">
+            Swap</a>
+        </div>
+      </main>
+
+      <footerend :text="footerText"></footerend>
+    </div>
+    <script type="module" src="./js/user_dashboard_setup.js"></script>
+  </body>
+</html>

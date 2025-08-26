@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CryptoX | Login</title>
+    <link rel="stylesheet" href="./stylesheets/style.css" />
+    <!-- include following three lines for Noto Sans font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="./js/withdraw_setup.js"></script>
+  </head>
+  <body id="login">
+    <navbar :title="title" :links="myLinks"></navbar>
+    <main class="login-main">
+      <section class="formWrapper">
+        <h1 class="formHeader">Withdraw</h1>
+        <form id="signupForm" class="signupForm">
+          <div class="signupFormLabels">
+            <label>Currency: </label>
+            <label>Amount: </label>
+          </div>
+          <div class="signupFormInput">
+            <select name="currency" id="currency">
+              <option value="btc_balance">BTC</option>
+              <option value="eth_balance">ETH</option>
+              <option value="sol_balance">SOL</option>
+              <option value="bnb_balance">BNB</option>
+              <option value="usdt_balance">USDT</option>
+              <option value="cash_balance">Cash</option>
+            </select>
+            <input name="amount" type="number" />
+          </div>
+        </form>
+        <button type="submit" form="signupForm">Submit</button>
+      </section>
+    </main>
+    <footerend :text="text"></footerend>
+  </body>
+</html>

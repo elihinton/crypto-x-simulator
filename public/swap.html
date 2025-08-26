@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoX | Swap </title>
+    <link rel="stylesheet" href="./stylesheets/style.css">
+        <!-- include following three lines for Noto Sans font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script type="module" src="./js/swap_setup.js"></script>
+</head>
+<body id="swap">
+    <navbar :title="title" :links="myLinks"></navbar>
+    <main class="swap-main">
+        <div class="transfer-border">
+    <h1 class="transfer-title">Transfer Coins</h1>
+    <div class="transfer-container">
+      <div class="transfer-from">
+        <label class="transfer-padding">
+          Swap </label> <input id="transfer-from-number" type="number" min="0">
+        <select name="select-transfer-from" id="select-transfer-from">
+            <option value="BTC">Bitcoin (BTC)</option>
+            <option value="ETH">Ethereum (ETH)</option>
+            <option value="USDT">Tether (USDT)</option>
+            <option value="BNB">Binance (BNB)</option>
+            <option value="SOL">Solana (SOL)</option>
+         </select>
+      </div>
+      <div class="transfer-to">
+          <p class="transfer-padding">
+            For
+            <span id="transfer-exchange-value" class="transfer-padding"></span>
+          </p>
+        <select name="select-transfer-to" id="select-transfer-to">
+            <option value="BTC">Bitcoin (BTC)</option>
+            <option value="ETH">Ethereum (ETH)</option>
+            <option value="USDT">Tether (USDT)</option>
+            <option value="BNB">Binance (BNB)</option>
+            <option value="SOL">Solana (SOL)</option>
+          </select>
+          </div>
+        
+        <button onClick="" id="swap-submit-btn" class="primaryButton">Swap</button>
+        <div id="transfer-feedback" class="text-center"></div>
+      </div>
+    </div>
+    </main>
+    <footerend :text="text"></footerend>
+</body>
+</html>
